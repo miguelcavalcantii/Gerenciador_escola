@@ -57,93 +57,161 @@ class Program
 
         void AdicionarAluno()
         {
-            Console.WriteLine("Digite o nome do aluno: ");
-            string nome = Console.ReadLine();
-                    
-            Console.WriteLine("Digite o Email: ");
-            string email = Console.ReadLine();
+            // try/catch usado porque o int.Parse quebra o programa
+            // se o usuário digitar letras ou um número muito grande
+            try
+            {
+                Console.WriteLine("Digite o nome do aluno: ");
+                string nome = Console.ReadLine();
 
-            Console.WriteLine("Digite o Telefone: ");
-            string telefone = Console.ReadLine();
+                Console.WriteLine("Digite o Email: ");
+                string email = Console.ReadLine();
 
-            Console.WriteLine("Digite o CPF: ");
-            string cpf = Console.ReadLine();
+                Console.WriteLine("Digite o Telefone: ");
+                string telefone = Console.ReadLine();
 
-            Console.WriteLine("Digite a matrícula do aluno: ");
-            int matricula = int.Parse(Console.ReadLine());
+                Console.WriteLine("Digite o CPF: ");
+                string cpf = Console.ReadLine();
 
-            Console.WriteLine("Digite o Curso: ");
-            string curso = Console.ReadLine();
+                Console.WriteLine("Digite a matrícula do aluno: ");
+                int matricula = int.Parse(Console.ReadLine());
 
-            string msgRetorno = servicoAlunos.Adicionar(nome, email, telefone, cpf, matricula, curso);
-            
-            Console.WriteLine(msgRetorno);
+                Console.WriteLine("Digite o Curso: ");
+                string curso = Console.ReadLine();
+
+                string msgRetorno = servicoAlunos.Adicionar(nome, email, telefone, cpf, matricula, curso);
+
+                Console.WriteLine(msgRetorno);
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("Erro: a matrícula deve conter apenas números.");
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Erro inesperado. Tente novamente.");
+            }
         }
-        
+
         void ConsultarAluno()
         {
-            Console.WriteLine("Digite a matrícula do aluno: ");
-            int matricula = int.Parse(Console.ReadLine());
+            try
+            {
+                Console.WriteLine("Digite a matrícula do aluno: ");
+                int matricula = int.Parse(Console.ReadLine());
 
-            string msgRetorno = servicoAlunos.Consultar(matricula);
-            Console.WriteLine(msgRetorno);
+                string msgRetorno = servicoAlunos.Consultar(matricula);
+                Console.WriteLine(msgRetorno);
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("Erro: a matrícula deve conter apenas números.");
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Erro inesperado. Tente novamente.");
+            }
         }
-        
+
         void DeletarAluno()
         {
-            Console.WriteLine("Digite a matrícula do aluno: ");
-            int matricula = int.Parse(Console.ReadLine());
+            try
+            {
+                Console.WriteLine("Digite a matrícula do aluno: ");
+                int matricula = int.Parse(Console.ReadLine());
 
-            string msgRetorno = servicoAlunos.Deletar(matricula);
-            
-            Console.WriteLine(msgRetorno);
+                string msgRetorno = servicoAlunos.Deletar(matricula);
+
+                Console.WriteLine(msgRetorno);
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("Erro: a matrícula deve conter apenas números.");
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Erro inesperado. Tente novamente.");
+            }
         }
 
         void AdicionarProfessor()
         {
-            Console.WriteLine("Digite o nome do professor: ");
-            string nome = Console.ReadLine();
+            try
+            {
+                Console.WriteLine("Digite o nome do professor: ");
+                string nome = Console.ReadLine();
 
-            Console.WriteLine("Digite o Email: ");
-            string email = Console.ReadLine();
+                Console.WriteLine("Digite o Email: ");
+                string email = Console.ReadLine();
 
-            Console.WriteLine("Digite o Telefone: ");
-            string telefone = Console.ReadLine();
+                Console.WriteLine("Digite o Telefone: ");
+                string telefone = Console.ReadLine();
 
-            Console.WriteLine("Digite o CPF: ");
-            string cpf = Console.ReadLine();
+                Console.WriteLine("Digite o CPF: ");
+                string cpf = Console.ReadLine();
 
-            Console.WriteLine("Digite o id do professor: ");
-            int id = int.Parse(Console.ReadLine());
+                Console.WriteLine("Digite o id do professor: ");
+                int id = int.Parse(Console.ReadLine());
 
-            Console.WriteLine("Digite a carga horária (em horas): ");
-            int cargaHoraria = int.Parse(Console.ReadLine());
+                Console.WriteLine("Digite a carga horária (em horas): ");
+                int cargaHoraria = int.Parse(Console.ReadLine());
 
-            Console.WriteLine("Digite a formação: ");
-            string formacao = Console.ReadLine();
+                Console.WriteLine("Digite a formação: ");
+                string formacao = Console.ReadLine();
 
-            string msgRetorno = servicoProfessores.Adicionar(nome, email, telefone, cpf, id, cargaHoraria, formacao);
+                string msgRetorno = servicoProfessores.Adicionar(nome, email, telefone, cpf, id, cargaHoraria, formacao);
 
-            Console.WriteLine(msgRetorno);
+                Console.WriteLine(msgRetorno);
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("Erro: o id e a carga horária devem conter apenas números.");
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Erro inesperado. Tente novamente.");
+            }
         }
 
         void ConsultarProfessor()
         {
-            Console.WriteLine("Digite o id do professor: ");
-            int id = int.Parse(Console.ReadLine());
+            try
+            {
+                Console.WriteLine("Digite o id do professor: ");
+                int id = int.Parse(Console.ReadLine());
 
-            string msgRetorno = servicoProfessores.Consultar(id);
-            Console.WriteLine(msgRetorno);
+                string msgRetorno = servicoProfessores.Consultar(id);
+                Console.WriteLine(msgRetorno);
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("Erro: o id deve conter apenas números.");
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Erro inesperado. Tente novamente.");
+            }
         }
 
         void DeletarProfessor()
         {
-            Console.WriteLine("Digite o id do professor: ");
-            int id = int.Parse(Console.ReadLine());
+            try
+            {
+                Console.WriteLine("Digite o id do professor: ");
+                int id = int.Parse(Console.ReadLine());
 
-            string msgRetorno = servicoProfessores.Deletar(id);
+                string msgRetorno = servicoProfessores.Deletar(id);
 
-            Console.WriteLine(msgRetorno);
+                Console.WriteLine(msgRetorno);
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("Erro: o id deve conter apenas números.");
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Erro inesperado. Tente novamente.");
+            }
         }
     }
 }
